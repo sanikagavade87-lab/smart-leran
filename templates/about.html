@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Learning | KLE BCA Khanapur</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Titillium+Web:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0540;
+    --bg2:#120a6b;
+    --coral:#f04b6e;
+    --pink:#ff3d8b;
+    --cyan:#19e3ff;
+    --violet:#7a5cff;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Titillium Web',system-ui,sans-serif;
+    background:var(--bg);
+    color:#e6e8ff;
+    overflow-x:hidden;
+  }
+  .raj{font-family:'Rajdhani',sans-serif}
+
+  /* ---------- NAV ---------- */
+  .navbar{padding:18px 0;transition:.35s}
+  .navbar.scrolled{background:rgba(10,5,64,.85);backdrop-filter:blur(12px);padding:10px 0;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  .navbar .nav-link{
+    font-family:'Rajdhani',sans-serif;font-weight:500;font-size:1.2rem;letter-spacing:.04em;
+    color:#fff;text-transform:uppercase;transition:.3s;
+  }
+  .navbar .nav-link:hover,.navbar .nav-link.active{color:var(--coral);text-shadow:0 0 14px rgba(240,75,110,.8)}
+  .navbar .nav-item{display:flex;align-items:center}
+  .navbar .nav-item+.nav-item::before{
+    content:"";width:7px;height:7px;background:var(--coral);border-radius:1px;margin:0 12px;
+    box-shadow:0 0 10px var(--coral);
+  }
+  .navbar-toggler{border-color:rgba(255,255,255,.4)}
+  .navbar-toggler-icon{filter:invert(1)}
+  @media(max-width:991px){
+    .navbar .nav-item+.nav-item::before{display:none}
+    .navbar-collapse{background:rgba(10,5,64,.95);border-radius:16px;margin-top:12px;padding:14px 20px}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;
+    padding:110px 0 80px;
+    background:
+      radial-gradient(ellipse at 42% 48%,rgba(86,62,255,.75) 0%,rgba(60,40,230,.35) 30%,transparent 60%),
+      radial-gradient(ellipse at 88% 45%,rgba(30,70,230,.45) 0%,transparent 55%),
+      radial-gradient(ellipse at 10% 90%,rgba(120,30,200,.25) 0%,transparent 45%),
+      linear-gradient(120deg,#0a0540 0%,#14087f 55%,#0d0a5a 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;top:0;right:0;bottom:0;width:22%;pointer-events:none;z-index:1;
+    background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000);
+  }
+  #net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .bokeh{position:absolute;border-radius:50%;filter:blur(5px);z-index:0;animation:bk 9s ease-in-out infinite alternate;pointer-events:none}
+  @keyframes bk{from{transform:translateY(0) scale(1);opacity:.25}to{transform:translateY(-30px) scale(1.4);opacity:.6}}
+
+  .hero .container-fluid{position:relative;z-index:2}
+
+  /* head */
+  .head-wrap{perspective:1200px;display:flex;justify-content:center}
+  .float{animation:floaty 7s ease-in-out infinite;width:100%;max-width:640px}
+  @keyframes floaty{50%{transform:translateY(-18px)}}
+  .tilt{transform-style:preserve-3d;transition:transform .15s ease-out}
+  .tilt svg{width:100%;height:auto;max-height:84vh;overflow:visible;filter:drop-shadow(0 0 30px rgba(110,80,255,.55))}
+  .ct{fill:none;stroke:url(#gHead);stroke-width:.9;vector-effect:non-scaling-stroke}
+  .bd{fill:none;stroke:url(#gBand);stroke-width:.9;vector-effect:non-scaling-stroke}
+  .cup{fill:none;stroke:url(#gCup);stroke-width:.9;vector-effect:non-scaling-stroke}
+  .ring{fill:none;stroke:url(#gCup);stroke-width:2.2;opacity:.95}
+
+  /* hero text */
+  .hero-text .online{
+    font-family:'Rajdhani',sans-serif;font-weight:300;color:#fff;line-height:1;
+    font-size:clamp(3rem,7.4vw,6.4rem);letter-spacing:.03em;margin:0;
+    animation:slideIn 1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .hero-text .learning{
+    font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--coral);line-height:.95;
+    font-size:clamp(3.2rem,8.6vw,7.6rem);letter-spacing:.01em;margin:0 0 22px;
+    text-shadow:0 0 30px rgba(240,75,110,.45);
+    animation:slideIn 1s .2s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .hero-text p{
+    max-width:540px;font-size:1.02rem;line-height:1.55;color:#eceeff;
+    animation:slideIn 1s .4s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes slideIn{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+  .btn-pill{
+    display:inline-block;padding:.45rem 1.7rem;border:0;border-radius:50px;color:#ffd9e6;
+    font-family:'Rajdhani',sans-serif;font-weight:500;font-size:1.05rem;letter-spacing:.03em;text-decoration:none;
+    background:linear-gradient(90deg,#d6347e,#8b2fd0);
+    box-shadow:0 8px 24px rgba(214,52,126,.45);
+    animation:slideIn 1s .6s cubic-bezier(.2,.8,.2,1) both;
+    transition:.3s;
+  }
+  .btn-pill:hover{color:#fff;transform:translateY(-3px) scale(1.06);box-shadow:0 12px 34px rgba(255,61,139,.7)}
+
+  .hero-brand{position:absolute;left:clamp(20px,4vw,60px);bottom:26px;z-index:3}
+  .hero-brand b{font-family:'Rajdhani';font-size:2rem;color:var(--coral);letter-spacing:.04em;text-shadow:0 0 18px rgba(240,75,110,.5)}
+  .hero-brand .badge-k{
+    display:inline-block;margin-left:8px;padding:1px 10px;font-family:'Rajdhani';font-weight:700;color:#fff;
+    background:linear-gradient(135deg,#c0392b,#e0556b);border-radius:4px;font-size:1rem;vertical-align:middle;
+  }
+  .hero-brand small{display:block;font-family:'Rajdhani';letter-spacing:.14em;color:#dcdfff;font-size:.95rem}
+
+  @media(max-width:991px){
+    .hero{padding-top:100px}
+    .hero-text{text-align:center!important}
+    .hero-text p{margin-left:auto!important;margin-right:auto!important;text-align:center!important}
+    .hero-brand{position:relative;left:auto;bottom:auto;text-align:center;margin-top:30px}
+    .head-wrap{margin-bottom:10px}
+    .tilt svg{max-height:52vh}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section.block{padding:100px 0;position:relative;background:linear-gradient(180deg,#0d0750,#0a0540)}
+  section.block.alt{background:linear-gradient(180deg,#0a0540,#120a6b 60%,#0a0540)}
+  .sec-title{font-family:'Rajdhani';font-weight:300;font-size:clamp(2.2rem,5vw,3.8rem);color:#fff;line-height:1}
+  .sec-title b{font-weight:700;color:var(--coral)}
+  .sq-line{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 18px}
+  .sq-line i{width:8px;height:8px;background:var(--coral);box-shadow:0 0 10px var(--coral);display:block}
+  .sq-line span{width:70px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+
+  /* features */
+  .tilt-wrap{perspective:1100px}
+  .f-card{
+    height:100%;padding:32px 26px;border-radius:22px;
+    background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.02));
+    border:1px solid rgba(122,92,255,.4);
+    box-shadow:0 18px 40px rgba(0,0,0,.4);
+    transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;
+  }
+  .f-card:hover{box-shadow:0 25px 60px rgba(255,61,139,.28),0 0 0 1px var(--pink)}
+  .f-icon{
+    width:66px;height:66px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+    font-size:1.9rem;color:#fff;margin-bottom:16px;transform:translateZ(50px);
+    background:linear-gradient(135deg,var(--cyan),var(--violet) 55%,var(--pink));
+    box-shadow:0 0 28px rgba(122,92,255,.7);
+  }
+  .f-card h5{font-family:'Rajdhani';font-weight:700;font-size:1.45rem;color:#fff;transform:translateZ(34px)}
+  .f-card p{color:#c3c8f5;margin:0;transform:translateZ(18px)}
+
+  /* about */
+  .glass{
+    border-radius:26px;padding:36px;background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);
+  }
+  .check-list{list-style:none;padding:0;margin:0}
+  .check-list li{padding:8px 0;display:flex;gap:12px;align-items:flex-start}
+  .check-list i{color:var(--coral);font-size:1.15rem}
+  .stat{
+    text-align:center;padding:26px 10px;border-radius:20px;height:100%;
+    background:linear-gradient(145deg,rgba(122,92,255,.25),rgba(255,61,139,.12));
+    border:1px solid rgba(255,255,255,.14);transition:.4s;
+  }
+  .stat:hover{transform:translateY(-10px) rotateX(10deg)}
+  .stat h2{font-family:'Rajdhani';font-weight:700;font-size:3rem;color:var(--coral);margin:0;text-shadow:0 0 18px rgba(240,75,110,.5)}
+  .stats-row{perspective:900px}
+
+  /* cube */
+  .scene{width:140px;height:140px;perspective:700px;margin:10px auto 0}
+  .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+  .cube div{
+    position:absolute;width:140px;height:140px;display:flex;align-items:center;justify-content:center;font-size:2.3rem;color:var(--cyan);
+    background:rgba(122,92,255,.22);border:2px solid rgba(255,61,139,.7);
+    box-shadow:inset 0 0 25px rgba(25,227,255,.3),0 0 20px rgba(122,92,255,.5);
+  }
+  .c1{transform:translateZ(70px)}.c2{transform:rotateY(90deg) translateZ(70px)}.c3{transform:rotateY(180deg) translateZ(70px)}
+  .c4{transform:rotateY(-90deg) translateZ(70px)}.c5{transform:rotateX(90deg) translateZ(70px)}.c6{transform:rotateX(-90deg) translateZ(70px)}
+  @keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+
+  /* contact */
+  .form-control,.form-select{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:14px;padding:.75rem 1rem;
+  }
+  .form-control:focus{background:rgba(255,255,255,.14);color:#fff;border-color:var(--pink);box-shadow:0 0 0 .2rem rgba(255,61,139,.22)}
+  .form-control::placeholder{color:#a9afe6}
+  .info-item{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+  .info-item .ic{
+    width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;flex:none;
+    background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 0 20px rgba(255,61,139,.45);
+  }
+  .invalid-feedback{color:#ff9db6}
+  #okMsg{display:none}
+
+  footer{background:#060328;padding:32px 0;text-align:center;color:#9aa0dc;border-top:1px solid rgba(122,92,255,.3)}
+  footer b{color:var(--coral)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(60px) rotateX(14deg);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.show{opacity:1;transform:none}
+
+  #topBtn{
+    position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;display:none;z-index:99;color:#fff;
+    background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 0 25px rgba(255,61,139,.6);
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top" id="nav">
+  <div class="container-fluid px-lg-5">
+    <a class="navbar-brand d-lg-none raj fw-bold text-uppercase" style="color:var(--coral)" href="#home">KLE BCA</a>
+    <button class="navbar-toggler ms-auto" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse justify-content-end" id="menu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <canvas id="net"></canvas>
+  <span class="bokeh" style="width:14px;height:14px;background:#ff6fb5;left:8%;top:22%"></span>
+  <span class="bokeh" style="width:22px;height:22px;background:#6f8bff;left:46%;top:14%;animation-delay:-3s"></span>
+  <span class="bokeh" style="width:10px;height:10px;background:#19e3ff;left:30%;top:80%;animation-delay:-5s"></span>
+  <span class="bokeh" style="width:18px;height:18px;background:#b57bff;left:62%;top:68%;animation-delay:-2s"></span>
+  <span class="bokeh" style="width:12px;height:12px;background:#ff6fb5;left:92%;top:20%;animation-delay:-6s"></span>
+
+  <div class="container-fluid px-lg-5">
+    <div class="row align-items-center g-4">
+
+      <!-- Wireframe head with headphones -->
+      <div class="col-lg-6">
+        <div class="head-wrap">
+          <div class="float">
+            <div class="tilt" id="tilt">
+              <svg viewBox="0 0 700 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe head wearing headphones">
+                <defs>
+                  <linearGradient id="gHead" gradientUnits="userSpaceOnUse" x1="100" y1="720" x2="540" y2="60">
+                    <stop offset="0" stop-color="#2f8bff"/><stop offset=".5" stop-color="#8a5cff"/><stop offset="1" stop-color="#ff4d9a"/>
+                  </linearGradient>
+                  <linearGradient id="gBand" gradientUnits="userSpaceOnUse" x1="140" y1="320" x2="440" y2="40">
+                    <stop offset="0" stop-color="#19e3ff"/><stop offset=".55" stop-color="#8a5cff"/><stop offset="1" stop-color="#ff3d8b"/>
+                  </linearGradient>
+                  <linearGradient id="gCup" gradientUnits="userSpaceOnUse" x1="110" y1="0" x2="340" y2="0">
+                    <stop offset="0" stop-color="#19e3ff"/><stop offset=".55" stop-color="#7a7bff"/><stop offset="1" stop-color="#ff3d8b"/>
+                  </linearGradient>
+                  <radialGradient id="gGlow">
+                    <stop offset="0" stop-color="rgba(100,85,255,.75)"/><stop offset="1" stop-color="rgba(100,85,255,0)"/>
+                  </radialGradient>
+                  <filter id="b20" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+                  <filter id="b10" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+                </defs>
+
+                <!-- glows -->
+                <ellipse cx="380" cy="400" rx="230" ry="300" fill="url(#gGlow)" filter="url(#b20)"/>
+                <circle cx="470" cy="345" r="30" fill="rgba(255,90,210,.75)" filter="url(#b10)">
+                  <animate attributeName="opacity" values=".5;1;.5" dur="3.5s" repeatCount="indefinite"/>
+                </circle>
+                <ellipse cx="540" cy="520" rx="60" ry="40" fill="rgba(60,140,255,.45)" filter="url(#b10)"/>
+
+                <!-- head contours (built by JS) -->
+                <g id="contours"></g>
+
+                <!-- headband ribbon -->
+                <g id="band"></g>
+                <g id="sliders"></g>
+
+                <!-- ear cup -->
+                <circle cx="225" cy="445" r="108" fill="rgba(14,6,80,.55)"/>
+                <g id="cup"></g>
+                <circle class="ring" cx="225" cy="445" r="108"/>
+                <circle class="ring" cx="225" cy="445" r="115" style="opacity:.6"/>
+                <circle class="ring" cx="225" cy="445" r="122" style="opacity:.3"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="col-lg-6">
+        <div class="hero-text text-lg-end">
+          <h1 class="online">ONLINE</h1>
+          <h2 class="learning">LEARNING</h2>
+          <p class="ms-lg-auto text-lg-end">
+            KLE BCA College, Khanapur brings quality computer application education to your screen.
+            Watch video lessons, download study material, attempt quizzes and learn at your own pace &mdash;
+            anywhere, anytime, on any device.
+          </p>
+          <a href="#features" class="btn-pill">read more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-brand">
+    <b>KLE BCA</b><span class="badge-k">KHANAPUR</span>
+    <small>ONLINE LEARNING PORTAL</small>
+  </div>
+</header>
+
+<!-- FEATURES -->
+<section class="block" id="features">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="sec-title">Our <b>FEATURES</b></h2>
+      <div class="sq-line"><span></span><i></i><span></span></div>
+      <p class="opacity-75 mb-0">Everything a BCA student needs to learn online.</p>
+    </div>
+
+    <div class="row g-4 tilt-wrap reveal">
+      <div class="col-md-6 col-lg-4"><div class="f-card"><div class="f-icon"><i class="bi bi-play-circle-fill"></i></div><h5>Video Lessons</h5><p>Recorded lectures on programming, databases, web and networks &mdash; watch again and again.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="f-card"><div class="f-icon"><i class="bi bi-camera-video-fill"></i></div><h5>Live Classes</h5><p>Join interactive sessions with faculty and ask your doubts in real time.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="f-card"><div class="f-icon"><i class="bi bi-journal-arrow-down"></i></div><h5>Study Material</h5><p>Download notes, question banks and previous papers semester by semester.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="f-card"><div class="f-icon"><i class="bi bi-patch-question-fill"></i></div><h5>Online Quizzes</h5><p>Practice MCQ tests with instant marks and detailed answers.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="f-card"><div class="f-icon"><i class="bi bi-graph-up-arrow"></i></div><h5>Progress Tracking</h5><p>See your attendance, scores and results in a simple student dashboard.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="f-card"><div class="f-icon"><i class="bi bi-headset"></i></div><h5>Doubt Support</h5><p>Get help from teachers and mentors whenever you are stuck.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="block alt" id="about">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="sec-title">About <b>US</b></h2>
+      <div class="sq-line"><span></span><i></i><span></span></div>
+    </div>
+
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-7 reveal">
+        <div class="glass">
+          <h4 class="raj fw-bold mb-3">KLE BCA College, Khanapur</h4>
+          <p class="opacity-75">
+            We prepare students to become skilled software professionals through a strong foundation in
+            computer applications. Our online learning portal extends the classroom so every learner can
+            study, revise and practise at any time.
+          </p>
+          <ul class="check-list mt-3">
+            <li><i class="bi bi-check2-square"></i><span>Curriculum covering C, Java, Python, DBMS, web technologies and networks</span></li>
+            <li><i class="bi bi-check2-square"></i><span>Experienced faculty and a supportive learning community</span></li>
+            <li><i class="bi bi-check2-square"></i><span>Mobile-friendly platform &mdash; learn from phone, tablet or computer</span></li>
+            <li><i class="bi bi-check2-square"></i><span>Project work, placement training and skill development</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-5 reveal">
+        <div class="row g-3 stats-row">
+          <div class="col-6"><div class="stat"><h2 class="counter" data-target="6">0</h2><div>Semesters</div></div></div>
+          <div class="col-6"><div class="stat"><h2 class="counter" data-target="50">0</h2><div>+ Video Lessons</div></div></div>
+          <div class="col-6"><div class="stat"><h2 class="counter" data-target="24">0</h2><div>&times; 7 Access</div></div></div>
+          <div class="col-6"><div class="stat"><h2 class="counter" data-target="100">0</h2><div>% Student Focus</div></div></div>
+        </div>
+        <div class="scene d-none d-md-block mt-4">
+          <div class="cube">
+            <div class="c1"><i class="bi bi-code-slash"></i></div>
+            <div class="c2"><i class="bi bi-database"></i></div>
+            <div class="c3"><i class="bi bi-globe2"></i></div>
+            <div class="c4"><i class="bi bi-cpu"></i></div>
+            <div class="c5"><i class="bi bi-cloud"></i></div>
+            <div class="c6"><i class="bi bi-shield-lock"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="block" id="contact">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="sec-title">Contact <b>US</b></h2>
+      <div class="sq-line"><span></span><i></i><span></span></div>
+    </div>
+
+    <div class="row g-5 reveal">
+      <div class="col-lg-5">
+        <div class="info-item"><div class="ic"><i class="bi bi-geo-alt-fill"></i></div><div><strong>Address</strong><div class="opacity-75">Khanapur, Belagavi District, Karnataka</div></div></div>
+        <div class="info-item"><div class="ic"><i class="bi bi-telephone-fill"></i></div><div><strong>Phone</strong><div class="opacity-75">+91 00000 00000</div></div></div>
+        <div class="info-item"><div class="ic"><i class="bi bi-envelope-fill"></i></div><div><strong>Email</strong><div class="opacity-75">info@klebcakhanapur.edu</div></div></div>
+        <div class="fs-4 mt-4">
+          <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-white"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="glass">
+          <form id="contactForm" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Your name" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control" placeholder="Your email" required>
+                <div class="invalid-feedback">Enter a valid email.</div>
+              </div>
+              <div class="col-12">
+                <input type="text" class="form-control" placeholder="Subject" required>
+                <div class="invalid-feedback">Please add a subject.</div>
+              </div>
+              <div class="col-12">
+                <textarea rows="4" class="form-control" placeholder="Message" required></textarea>
+                <div class="invalid-feedback">Please write a message.</div>
+              </div>
+              <div class="col-12">
+                <button class="btn-pill border-0" type="submit" style="animation:none">Send message</button>
+                <span id="okMsg" class="ms-3 text-success"><i class="bi bi-check-circle-fill"></i> Thank you! We will reply soon.</span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="raj fs-5 mb-1"><b>KLE BCA</b> KHANAPUR</div>
+    <small>&copy; 2026 KLE BCA College, Khanapur. All rights reserved.</small>
+  </div>
+</footer>
+
+<button id="topBtn" onclick="window.scrollTo({top:0})" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ================= Wireframe head + headphones ================= */
+const NS='http://www.w3.org/2000/svg';
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e};
+
+/* Head contour lines (nested, scaled copies of the profile) */
+const headD="M330 40 C450 40 530 120 545 230 C550 270 548 300 560 335 C575 375 610 420 622 450 C626 462 612 470 598 470 C585 472 580 478 584 492 C588 506 590 514 584 524 C580 532 584 540 586 548 C590 560 584 574 580 590 C576 612 560 640 520 665 C480 690 430 700 400 720 L280 740 C200 700 120 600 100 460 C80 320 130 180 210 110 C250 70 290 40 330 40 Z";
+const CX=340,CY=390,N=34;
+const contourG=document.getElementById('contours');
+const contours=[];
+for(let i=0;i<N;i++){
+  const p=mk('path',{d:headD,class:'ct'},contourG);
+  p.style.opacity=(0.95-(i/N)*0.72).toFixed(2);
+  contours.push(p);
+}
+
+/* Headband ribbon */
+const bandD="M440 52 C310 14 190 80 158 225 C146 285 180 318 232 336";
+const bandG=document.getElementById('band');
+for(let i=0;i<14;i++){
+  mk('path',{d:bandD,class:'bd',transform:`translate(${-i*1.5} ${-i*1.1})`,opacity:(0.95-i*0.03).toFixed(2)},bandG);
+}
+
+/* Slider boxes on the band */
+const sl=document.getElementById('sliders');
+function slider(x,y,w,h,rot){
+  const g=mk('g',{transform:`rotate(${rot} ${x+w/2} ${y+h/2})`},sl);
+  mk('rect',{x,y,width:w,height:h,class:'bd',style:'stroke-width:1.4'},g);
+  for(let k=1;k<7;k++)mk('line',{x1:x,x2:x+w,y1:y+k*h/7,y2:y+k*h/7,class:'bd'},g);
+}
+slider(112,118,104,50,8);
+slider(124,205,86,62,-3);
+
+/* Ear cup: rotating wire sphere */
+const cupG=document.getElementById('cup');
+const CUX=225,CUY=445,R=108,LON=12;
+const lons=[];
+for(let k=0;k<LON;k++)lons.push(mk('ellipse',{cx:CUX,cy:CUY,rx:R,ry:R,class:'cup'},cupG));
+for(let a=-72;a<=72;a+=18){
+  const r=a*Math.PI/180,rx=R*Math.cos(r);
+  mk('ellipse',{cx:CUX,cy:CUY+R*Math.sin(r),rx:rx,ry:rx*0.22,class:'cup'},cupG);
+}
+
+/* Animation loop */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function frame(ms){
+  const t=ms/1000;
+  contours.forEach((p,i)=>{
+    const s=(1-i*0.022)*(1+0.012*Math.sin(t*1.1+i*0.45));
+    p.setAttribute('transform',`translate(${CX} ${CY}) scale(${s}) translate(${-CX} ${-CY})`);
+  });
+  lons.forEach((e,k)=>{
+    e.setAttribute('rx',(R*Math.abs(Math.cos(t*0.5+k*Math.PI/LON))).toFixed(2));
+  });
+  if(!reduce)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* 3D mouse tilt for the head */
+const tilt=document.getElementById('tilt');
+if(matchMedia('(hover:hover)').matches){
+  document.getElementById('home').addEventListener('mousemove',e=>{
+    const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    tilt.style.transform=`rotateY(${x*16}deg) rotateX(${-y*10}deg)`;
+  });
+}
+
+/* ================= Background network ================= */
+const cv=document.getElementById('net'),ctx=cv.getContext('2d');
+let W,H,pts=[];
+function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+resize();addEventListener('resize',resize);
+for(let i=0;i<45;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.5});
+(function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba(180,170,255,.55)';ctx.fill();
+    for(let j=i+1;j<pts.length;j++){
+      const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<130){ctx.strokeStyle=`rgba(150,130,255,${.28*(1-d/130)})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+    }
+  });
+  if(!reduce)requestAnimationFrame(draw);
+})();
+
+/* ================= Page behaviour ================= */
+/* Navbar background + active link + back-to-top */
+const nav=document.getElementById('nav'),tb=document.getElementById('topBtn');
+const links=[...document.querySelectorAll('.navbar .nav-link')];
+const secs=links.map(l=>document.querySelector(l.getAttribute('href')));
+addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',scrollY>40);
+  tb.style.display=scrollY>500?'block':'none';
+  let cur=0;
+  secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+  links.forEach((l,i)=>l.classList.toggle('active',i===cur));
+});
+
+/* Close mobile menu after click */
+links.forEach(l=>l.addEventListener('click',()=>{
+  const m=document.getElementById('menu');
+  if(m.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(m).hide();
+}));
+
+/* Scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+/* Counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,t=+el.dataset.target;let n=0;
+  const step=Math.max(1,Math.ceil(t/60));
+  const id=setInterval(()=>{n+=step;if(n>=t){n=t;clearInterval(id)}el.textContent=n},30);
+  cio.unobserve(el);
+}),{threshold:.5});
+document.querySelectorAll('.counter').forEach(e=>cio.observe(e));
+
+/* 3D tilt on feature cards */
+document.querySelectorAll('.f-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg) scale(1.04)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+
+/* Contact form validation */
+const form=document.getElementById('contactForm'),ok=document.getElementById('okMsg');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!form.checkValidity()){form.classList.add('was-validated');ok.style.display='none';return}
+  form.classList.remove('was-validated');form.reset();
+  ok.style.display='inline';setTimeout(()=>ok.style.display='none',5000);
+});
+</script>
+</body>
+</html>
