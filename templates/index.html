@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Learning | KLE BCA Khanapur</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#050b24;
+    --navy2:#0a1538;
+    --cyan:#2cc4ff;
+    --blue:#1e7bff;
+    --purple:#a23bff;
+    --pink:#ff4ecd;
+    --green:#7dff3a;
+    --banner:rgba(22,62,110,.88);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',system-ui,sans-serif;
+    background:var(--navy);
+    color:#dfe8ff;
+    overflow-x:hidden;
+  }
+  .anton{font-family:'Anton',Impact,sans-serif;letter-spacing:.5px}
+
+  /* Navbar */
+  .navbar{background:rgba(5,11,36,.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(44,196,255,.15)}
+  .navbar .nav-link{color:#cfe0ff;position:relative;font-weight:500}
+  .navbar .nav-link::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--cyan);transform:scaleX(0);transition:.3s}
+  .navbar .nav-link:hover::after{transform:scaleX(1)}
+  .brand{font-weight:700;color:#fff}
+  .brand i{color:var(--cyan)}
+  .brand span{color:var(--green)}
+  .btn-neon{
+    background:linear-gradient(135deg,var(--blue),var(--purple));
+    color:#fff;border:0;border-radius:50px;padding:.6rem 1.6rem;font-weight:600;
+    box-shadow:0 0 25px rgba(44,196,255,.45);transition:.3s;
+  }
+  .btn-neon:hover{color:#fff;transform:translateY(-3px) scale(1.04);box-shadow:0 0 40px rgba(162,59,255,.7)}
+  .btn-line{
+    border:1.5px solid var(--cyan);color:var(--cyan);border-radius:50px;padding:.6rem 1.6rem;font-weight:600;transition:.3s;
+  }
+  .btn-line:hover{background:var(--cyan);color:var(--navy);box-shadow:0 0 25px rgba(44,196,255,.6)}
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:100vh;padding-top:76px;display:flex;flex-direction:column;
+    background:
+      radial-gradient(ellipse at 95% 25%,rgba(180,60,255,.55) 0%,transparent 42%),
+      radial-gradient(ellipse at 100% 55%,rgba(255,78,205,.30) 0%,transparent 35%),
+      radial-gradient(ellipse at 15% 60%,rgba(30,123,255,.22) 0%,transparent 45%),
+      var(--navy);
+    overflow:hidden;
+  }
+  #bg-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero-main{flex:1;display:flex;align-items:center;position:relative;z-index:2;padding:20px 0}
+
+  .stage-wrap{perspective:1400px;width:100%}
+  .stage{
+    position:relative;width:100%;aspect-ratio:2/1;container-type:inline-size;
+    transform-style:preserve-3d;
+    transform:rotateY(-6deg) rotateX(3deg);
+    transition:transform .2s ease-out;
+    animation:stageIn 1.4s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes stageIn{from{opacity:0;transform:rotateY(-30deg) rotateX(10deg) scale(.85)}to{opacity:1}}
+  .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .wire{fill:none;stroke:var(--cyan);stroke-width:2.2;stroke-linejoin:round;opacity:.55;filter:drop-shadow(0 0 4px var(--cyan))}
+  .flow{
+    fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:14 190;
+    filter:drop-shadow(0 0 6px #fff);animation:flow 3.2s linear infinite;
+  }
+  @keyframes flow{to{stroke-dashoffset:-204}}
+
+  .tile{
+    position:absolute;width:5.2%;aspect-ratio:1;transform:translate(-50%,-50%) translateZ(0);
+    border-radius:12%;
+    background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(190,215,255,.85));
+    box-shadow:0 0 0 3px rgba(44,196,255,.35),0 10px 25px rgba(0,0,0,.5),0 0 25px rgba(44,196,255,.4);
+    display:flex;align-items:center;justify-content:center;
+    font-size:3.1cqw;
+    animation:bob 5s ease-in-out infinite;
+    transition:.3s;
+  }
+  .tile:hover{transform:translate(-50%,-50%) scale(1.25) translateZ(40px);box-shadow:0 0 0 3px var(--cyan),0 0 45px var(--cyan)}
+  @keyframes bob{50%{margin-top:-10px}}
+  .t-a{color:#1a9d7a}.t-b{color:#4a4acb}.t-c{color:#c0392b}.t-d{color:#1e7bff}.t-e{color:#2f7f9c}.t-f{color:#6b4ba1}
+
+  .center-title{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    text-align:left;line-height:.9;width:34%;
+    transform-style:preserve-3d;
+  }
+  .center-title .online{
+    display:block;font-size:4.2cqw;font-weight:600;color:var(--green);
+    text-shadow:0 0 18px rgba(125,255,58,.7);margin-left:.3cqw;
+    animation:flick 4s infinite;
+  }
+  .center-title .learn{
+    display:block;font-family:'Anton',Impact,sans-serif;font-size:8.2cqw;color:#fff;letter-spacing:.2cqw;
+    text-shadow:0 0 12px rgba(44,196,255,.8),0 3px 0 #7aa7d6,0 6px 0 #4b78ac,0 10px 22px rgba(0,0,0,.6);
+    transform:translateZ(50px);
+    white-space:nowrap;
+  }
+  .center-title .wifi{
+    position:absolute;right:11%;top:6%;font-size:5cqw;color:#fff;text-shadow:0 0 15px var(--cyan);
+    animation:wifi 1.6s ease-in-out infinite;
+  }
+  @keyframes wifi{50%{opacity:.35;transform:scale(.92)}}
+  @keyframes flick{0%,92%,100%{opacity:1}94%{opacity:.5}96%{opacity:1}98%{opacity:.6}}
+  .bracket{position:absolute;top:44%;height:12%;width:1.6%;border:3px solid var(--cyan);filter:drop-shadow(0 0 6px var(--cyan))}
+  .bracket.l{left:32.2%;border-right:0;border-radius:14px 0 0 14px}
+  .bracket.r{right:32.2%;border-left:0;border-radius:0 14px 14px 0}
+
+  .hero-copy{position:relative;z-index:3;text-align:center;margin-top:10px}
+  .hero-copy h1{font-weight:700;font-size:clamp(1.6rem,3.4vw,2.6rem)}
+  .hero-copy h1 span{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* Bottom banner */
+  .banner{
+    position:relative;z-index:3;background:var(--banner);backdrop-filter:blur(6px);
+    padding:22px 0;text-align:center;border-top:1px solid rgba(44,196,255,.25);border-bottom:1px solid rgba(44,196,255,.25);
+  }
+  .banner h2{
+    margin:0;font-family:'Anton',Impact,sans-serif;font-size:clamp(1.7rem,5vw,3.6rem);color:#fff;
+    letter-spacing:1px;text-shadow:0 4px 18px rgba(0,0,0,.45);
+  }
+
+  /* Sections */
+  section{padding:90px 0;position:relative}
+  .sec-title{font-family:'Anton',Impact,sans-serif;font-size:clamp(2rem,4vw,3rem);color:#fff}
+  .sec-title span{color:var(--cyan)}
+  .bar{width:90px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--purple));margin:10px auto 14px;box-shadow:0 0 14px var(--cyan)}
+  .alt{background:linear-gradient(180deg,var(--navy2),var(--navy))}
+
+  /* Platform 3D cards */
+  .tilt-wrap{perspective:1100px}
+  .p-card{
+    height:100%;padding:28px 24px;border-radius:20px;
+    background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+    border:1px solid rgba(44,196,255,.22);
+    box-shadow:0 18px 40px rgba(0,0,0,.4);
+    transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;
+  }
+  .p-card:hover{box-shadow:0 25px 60px rgba(44,196,255,.3),0 0 0 1px var(--cyan)}
+  .p-icon{
+    width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    font-size:1.9rem;color:#fff;background:linear-gradient(135deg,var(--blue),var(--purple));
+    box-shadow:0 0 25px rgba(44,196,255,.5);transform:translateZ(50px);margin-bottom:16px;
+  }
+  .p-card h5{transform:translateZ(35px);font-weight:700;color:#fff}
+  .p-card p{transform:translateZ(20px);color:#aab8e6;font-size:.93rem}
+  .tag{display:inline-block;padding:3px 12px;border-radius:50px;font-size:.75rem;background:rgba(125,255,58,.12);color:var(--green);border:1px solid rgba(125,255,58,.35);transform:translateZ(25px)}
+  .p-card .go{color:var(--cyan);font-weight:600;transform:translateZ(30px);display:inline-block}
+
+  /* Steps */
+  .step{
+    text-align:center;padding:30px 20px;border-radius:20px;height:100%;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:.4s;
+  }
+  .step:hover{transform:translateY(-12px) rotateX(8deg);border-color:var(--cyan);box-shadow:0 20px 45px rgba(44,196,255,.25)}
+  .num{
+    width:62px;height:62px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;
+    font-family:'Anton';font-size:1.6rem;color:#fff;background:linear-gradient(135deg,var(--cyan),var(--purple));
+    box-shadow:0 0 25px rgba(162,59,255,.6);
+  }
+
+  /* Subjects flip */
+  .flip{perspective:1000px;height:230px}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+  .flip:hover .flip-inner{transform:rotateY(180deg)}
+  .face-f,.face-b{
+    position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;
+  }
+  .face-f{background:linear-gradient(135deg,#142a6b,#2a1b7a);border:1px solid rgba(44,196,255,.35);box-shadow:0 15px 35px rgba(0,0,0,.45)}
+  .face-f i{font-size:2.6rem;color:var(--cyan);margin-bottom:10px}
+  .face-b{background:linear-gradient(135deg,var(--cyan),var(--blue));transform:rotateY(180deg);color:#041433}
+
+  /* Stats */
+  .stat{text-align:center;padding:26px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(44,196,255,.2)}
+  .stat h2{font-family:'Anton';font-size:3rem;color:var(--cyan);text-shadow:0 0 18px rgba(44,196,255,.6)}
+
+  /* CTA */
+  .cta{
+    border-radius:28px;padding:60px 30px;text-align:center;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,rgba(30,123,255,.35),rgba(162,59,255,.45));
+    border:1px solid rgba(255,255,255,.2);
+  }
+  .cta::before{
+    content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--pink);filter:blur(100px);opacity:.35;
+    right:-80px;top:-80px;animation:pulse 6s ease-in-out infinite alternate;
+  }
+  @keyframes pulse{to{transform:scale(1.5)}}
+
+  footer{background:#030720;padding:34px 0;color:#8e9bd0;text-align:center;border-top:1px solid rgba(44,196,255,.15)}
+  footer a{color:var(--cyan);text-decoration:none}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(60px) rotateX(14deg);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.show{opacity:1;transform:none}
+
+  #topBtn{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;display:none;z-index:99;color:#fff;
+    background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 0 25px rgba(44,196,255,.6)}
+
+  @media(max-width:767px){
+    .stage{aspect-ratio:1.2/1}
+    .center-title{width:60%}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand brand fs-4" href="#home"><i class="bi bi-wifi"></i> KLE BCA <span>Online</span></a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#platforms">Platforms</a></li>
+        <li class="nav-item"><a class="nav-link" href="#how">How It Works</a></li>
+        <li class="nav-item"><a class="nav-link" href="#subjects">Subjects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <div class="d-flex gap-2 mt-3 mt-lg-0">
+        <a href="#" class="btn btn-line">Log in</a>
+        <a href="#" class="btn btn-neon">Sign up</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="hero-main">
+    <div class="container-xxl">
+      <div class="stage-wrap">
+        <div class="stage" id="stage">
+          <svg id="wires" viewBox="0 0 1200 600" preserveAspectRatio="none"></svg>
+          <div id="tiles"></div>
+
+          <div class="bracket l"></div>
+          <div class="bracket r"></div>
+          <div class="center-title">
+            <span class="online">online</span>
+            <span class="learn">LEARNING</span>
+            <i class="bi bi-wifi wifi"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Learn anywhere, anytime with <span>KLE BCA Khanapur</span></h1>
+        <p class="opacity-75 mb-4">Lessons, videos, study material and quizzes for BCA students &mdash; all in one place.</p>
+        <a href="#platforms" class="btn btn-neon me-2">Explore Platforms</a>
+        <a href="#how" class="btn btn-line">How it works</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="banner">
+    <h2>Top Online Learning Platforms</h2>
+  </div>
+</header>
+
+<!-- STATS -->
+<section class="pb-0 pt-5">
+  <div class="container">
+    <div class="row g-4 reveal">
+      <div class="col-6 col-md-3"><div class="stat"><h2 class="counter" data-target="6">0</h2><p class="mb-0">Semesters</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat"><h2 class="counter" data-target="50">0</h2><p class="mb-0">+ Video Lessons</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat"><h2 class="counter" data-target="24">0</h2><p class="mb-0">&times; 7 Access</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat"><h2 class="counter" data-target="100">0</h2><p class="mb-0">% Student Focus</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section id="platforms">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="sec-title">Top <span>Online Learning</span> Platforms</h2>
+      <div class="bar"></div>
+      <p class="opacity-75">Trusted platforms our students can use to boost their skills.</p>
+    </div>
+
+    <div class="row g-4 tilt-wrap reveal">
+      <div class="col-md-6 col-lg-4">
+        <div class="p-card">
+          <div class="p-icon"><i class="bi bi-mortarboard-fill"></i></div>
+          <span class="tag">Certificates</span>
+          <h5 class="mt-3">Coursera</h5>
+          <p>University and industry courses with professional certificates in computing and data.</p>
+          <span class="go">Visit platform <i class="bi bi-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="p-card">
+          <div class="p-icon"><i class="bi bi-play-btn-fill"></i></div>
+          <span class="tag">Practical</span>
+          <h5 class="mt-3">Udemy</h5>
+          <p>A huge marketplace of hands-on video courses on programming, web and databases.</p>
+          <span class="go">Visit platform <i class="bi bi-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="p-card">
+          <div class="p-icon"><i class="bi bi-bank2"></i></div>
+          <span class="tag">University</span>
+          <h5 class="mt-3">edX</h5>
+          <p>Courses created by leading universities, including professional and micro programs.</p>
+          <span class="go">Visit platform <i class="bi bi-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="p-card">
+          <div class="p-icon"><i class="bi bi-lightbulb-fill"></i></div>
+          <span class="tag">Free</span>
+          <h5 class="mt-3">Khan Academy</h5>
+          <p>Free lessons and practice for mathematics, computing and many foundation subjects.</p>
+          <span class="go">Visit platform <i class="bi bi-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="p-card">
+          <div class="p-icon"><i class="bi bi-camera-video-fill"></i></div>
+          <span class="tag">India</span>
+          <h5 class="mt-3">NPTEL</h5>
+          <p>Video lectures and certifications from the IITs and IISc across engineering and computer science.</p>
+          <span class="go">Visit platform <i class="bi bi-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="p-card">
+          <div class="p-icon"><i class="bi bi-globe-central-south-asia"></i></div>
+          <span class="tag">India</span>
+          <h5 class="mt-3">SWAYAM</h5>
+          <p>India's national platform offering free online courses from school level to higher education.</p>
+          <span class="go">Visit platform <i class="bi bi-arrow-right"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="alt">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="sec-title">How It <span>Works</span></h2>
+      <div class="bar"></div>
+    </div>
+    <div class="row g-4 reveal" style="perspective:1000px">
+      <div class="col-6 col-lg-3"><div class="step"><div class="num">1</div><h5>Register</h5><p class="mb-0 opacity-75">Create your student account in a minute.</p></div></div>
+      <div class="col-6 col-lg-3"><div class="step"><div class="num">2</div><h5>Choose Course</h5><p class="mb-0 opacity-75">Pick your semester and subject.</p></div></div>
+      <div class="col-6 col-lg-3"><div class="step"><div class="num">3</div><h5>Watch &amp; Learn</h5><p class="mb-0 opacity-75">Video lessons and downloadable notes.</p></div></div>
+      <div class="col-6 col-lg-3"><div class="step"><div class="num">4</div><h5>Take Quizzes</h5><p class="mb-0 opacity-75">Test yourself and check your results.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="subjects">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="sec-title">Popular <span>Subjects</span></h2>
+      <div class="bar"></div>
+      <p class="opacity-75">Hover over a card to flip it</p>
+    </div>
+    <div class="row g-4 reveal">
+      <div class="col-6 col-lg-3"><div class="flip"><div class="flip-inner">
+        <div class="face-f"><i class="bi bi-braces"></i><h5>Programming</h5></div>
+        <div class="face-b"><h5>C, Java, Python</h5><p class="mb-0">Build strong logic and coding skills.</p></div>
+      </div></div></div>
+      <div class="col-6 col-lg-3"><div class="flip"><div class="flip-inner">
+        <div class="face-f"><i class="bi bi-window-stack"></i><h5>Web Development</h5></div>
+        <div class="face-b"><h5>HTML, CSS, JS, PHP</h5><p class="mb-0">Create modern responsive websites.</p></div>
+      </div></div></div>
+      <div class="col-6 col-lg-3"><div class="flip"><div class="flip-inner">
+        <div class="face-f"><i class="bi bi-database"></i><h5>Databases</h5></div>
+        <div class="face-b"><h5>DBMS &amp; SQL</h5><p class="mb-0">Design and query real databases.</p></div>
+      </div></div></div>
+      <div class="col-6 col-lg-3"><div class="flip"><div class="flip-inner">
+        <div class="face-f"><i class="bi bi-diagram-3"></i><h5>Networks</h5></div>
+        <div class="face-b"><h5>Networks &amp; OS</h5><p class="mb-0">Understand how systems connect.</p></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section id="contact" class="pt-0">
+  <div class="container">
+    <div class="cta reveal">
+      <h2 class="sec-title mb-3">Ready to start <span>learning online?</span></h2>
+      <p class="opacity-75 mb-4">Join KLE BCA College, Khanapur and learn at your own pace.</p>
+      <a href="#" class="btn btn-neon btn-lg me-2">Create Free Account</a>
+      <a href="mailto:info@klebcakhanapur.edu" class="btn btn-line btn-lg">Contact Us</a>
+      <div class="mt-4 opacity-75"><i class="bi bi-geo-alt-fill text-info me-1"></i> Khanapur, Belagavi, Karnataka</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p class="mb-1">&copy; 2026 KLE BCA College, Khanapur. All rights reserved.</p>
+    <small><a href="#">Privacy</a> &middot; <a href="#">Terms</a> &middot; <a href="#">Support</a></small>
+  </div>
+</footer>
+
+<button id="topBtn" onclick="window.scrollTo({top:0})"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ---------- Circuit-style hero: tiles + glowing wires ---------- */
+const CX_L=400, CX_R=800, CY=300;
+const icons=[
+  ['bi-people-fill','t-a'],['bi-chat-square-text-fill','t-b'],['bi-play-circle-fill','t-c'],['bi-journal-bookmark-fill','t-d'],
+  ['bi-lightbulb-fill','t-e'],['bi-cpu-fill','t-f'],['bi-mortarboard-fill','t-b'],['bi-laptop','t-d'],
+  ['bi-book-fill','t-a'],['bi-bar-chart-fill','t-c'],['bi-globe2','t-e'],['bi-gear-fill','t-f']
+];
+/* Column B (inner, connect to centre) and column A (outer, connect to B) */
+const left={ B:[[210,50],[210,150],[210,250],[210,350],[210,450]], A:[[70,110],[70,330]] };
+const right={B:[[990,110],[990,230],[990,370],[990,490]], A:[[1130,170],[1130,420]] };
+
+const tilesEl=document.getElementById('tiles');
+const svg=document.getElementById('wires');
+let ic=0,paths='';
+
+function addTile(x,y){
+  const [i,c]=icons[ic++%icons.length];
+  const d=document.createElement('div');
+  d.className='tile '+c;
+  d.style.left=(x/1200*100)+'%';
+  d.style.top=(y/600*100)+'%';
+  d.style.animationDelay=(-Math.random()*5)+'s';
+  d.innerHTML='<i class="bi '+i+'"></i>';
+  tilesEl.appendChild(d);
+}
+function wire(d){
+  paths+='<path class="wire" d="'+d+'"/><path class="flow" d="'+d+'" style="animation-delay:'+(-Math.random()*3).toFixed(2)+'s"/>';
+}
+function build(side,dir,cx){
+  const n=side.B.length;
+  side.B.forEach(([x,y],i)=>{
+    addTile(x,y);
+    const endY=CY-30+i*(60/(n-1||1));
+    const bus=cx-dir*70;
+    wire(`M${x+dir*30},${y} H${bus} V${endY} H${cx}`);
+  });
+  side.A.forEach(([x,y])=>{
+    addTile(x,y);
+    /* connect to nearest B tile */
+    let best=side.B[0];
+    side.B.forEach(b=>{if(Math.abs(b[1]-y)<Math.abs(best[1]-y))best=b});
+    const mid=(x+best[0])/2;
+    wire(`M${x+dir*30},${y} H${mid} V${best[1]} H${best[0]-dir*30}`);
+  });
+}
+build(left,1,CX_L);
+build(right,-1,CX_R);
+svg.innerHTML=paths;
+
+/* 3D parallax on the hero stage */
+const stage=document.getElementById('stage');
+if(window.matchMedia('(hover:hover)').matches){
+  document.getElementById('home').addEventListener('mousemove',e=>{
+    const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    stage.style.animation='none';
+    stage.style.transform=`rotateY(${-6+x*12}deg) rotateX(${3-y*10}deg)`;
+  });
+}
+
+/* ---------- Particles ---------- */
+const cv=document.getElementById('bg-canvas'),ctx=cv.getContext('2d');
+let W,H,pts=[];
+function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+resize();addEventListener('resize',resize);
+for(let i=0;i<55;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.8+.6});
+(function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba(44,196,255,.8)';ctx.fill();
+    for(let j=i+1;j<pts.length;j++){
+      const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<110){ctx.strokeStyle=`rgba(162,59,255,${.8-d/140})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+    }
+  });
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- Scroll reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+/* ---------- Counters ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,t=+el.dataset.target;let n=0;
+  const step=Math.max(1,Math.ceil(t/60));
+  const id=setInterval(()=>{n+=step;if(n>=t){n=t;clearInterval(id)}el.textContent=n},30);
+  cio.unobserve(el);
+}),{threshold:.5});
+document.querySelectorAll('.counter').forEach(e=>cio.observe(e));
+
+/* ---------- 3D tilt on platform cards ---------- */
+document.querySelectorAll('.p-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg) scale(1.04)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+
+/* ---------- Back to top ---------- */
+const tb=document.getElementById('topBtn');
+addEventListener('scroll',()=>tb.style.display=scrollY>500?'block':'none');
+</script>
+</body>
+</html>
