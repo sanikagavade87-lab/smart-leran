@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduLearn | Online Education Platform</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12306e;--navy2:#1b4aa8;--blue:#2f6df0;
+    --card:#fff;--text:#14224a;--muted:#63719b;--line:#d6e2fb;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:'Inter',system-ui,sans-serif;color:var(--text);min-height:100vh;display:flex;flex-direction:column;
+    background:
+      radial-gradient(circle at 12% 18%,rgba(120,160,255,.28),transparent 38%),
+      radial-gradient(circle at 90% 70%,rgba(120,160,255,.25),transparent 40%),
+      linear-gradient(180deg,#eaf1ff,#dce8ff);
+    background-attachment:fixed;
+  }
+  a{text-decoration:none}
+  main{flex:1}
+
+  /* ---------- NAVBAR ---------- */
+  .navbar{background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 0}
+  .navbar-brand{font-weight:800;color:var(--navy)!important;display:flex;align-items:center;gap:8px;font-size:1.25rem}
+  .navbar-brand i{font-size:1.7rem}
+  .navbar .nav-link{color:var(--text);font-size:.82rem;font-weight:500;padding:.5rem .75rem;position:relative}
+  .navbar .nav-link::after{content:"";position:absolute;left:.75rem;right:.75rem;bottom:2px;height:2px;background:var(--blue);transform:scaleX(0);transition:.3s}
+  .navbar .nav-link:hover::after,.navbar .nav-link.active::after{transform:scaleX(1)}
+  .navbar .nav-link.active{color:var(--blue)}
+  .btn-navy{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:8px;font-weight:600;font-size:.85rem;padding:.5rem 1.2rem;transition:.25s}
+  .btn-navy:hover{background:var(--navy2);color:#fff;transform:translateY(-2px);box-shadow:0 10px 22px rgba(18,48,110,.35)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:8px;font-weight:600;font-size:.85rem;padding:.45rem 1.2rem;transition:.25s}
+  .btn-ghost:hover,.btn-ghost.on{background:var(--navy);color:#fff}
+
+  /* ---------- PAGES ---------- */
+  .page{display:none;animation:pageIn .6s cubic-bezier(.2,.8,.2,1) both}
+  .page.active{display:block}
+  @keyframes pageIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  @keyframes float{50%{transform:translateY(-14px)}}
+
+  /* ---------- HOME ---------- */
+  .hero{padding:50px 0 30px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;color:var(--navy);line-height:1.1}
+  .hero p{font-size:1.15rem;max-width:420px;margin:16px 0 24px}
+  .btn-lg-navy{padding:.8rem 1.8rem;font-size:1rem;border-radius:10px}
+  .hero-art{position:relative}
+  .hero-art svg{width:100%;max-width:500px;height:auto;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 25px 30px rgba(18,48,110,.2))}
+  .fl-ic{position:absolute;animation:float 4s ease-in-out infinite}
+  .fl-ic.a{top:2%;left:22%;color:#ffbf1f;font-size:2.2rem}
+  .fl-ic.b{top:6%;right:6%;color:#4b82f5;font-size:1.8rem;animation-delay:-1.5s}
+  .fl-ic.c{top:30%;left:6%;color:#4b82f5;font-size:2.2rem;animation-delay:-2.5s}
+  .popular{background:rgba(255,255,255,.78);border-radius:26px 26px 0 0;padding:26px 0 34px;margin-top:10px}
+  .sec-title{display:flex;align-items:center;justify-content:center;gap:16px;font-weight:700;font-size:1.3rem;color:var(--navy);margin-bottom:22px}
+  .sec-title::before,.sec-title::after{content:"";width:70px;height:2px;background:var(--navy)}
+
+  .c-card{
+    background:var(--card);border-radius:14px;padding:18px 10px 14px;text-align:center;height:100%;
+    box-shadow:0 6px 18px rgba(30,70,150,.1);border:1px solid #edf3ff;
+    transition:transform .2s ease-out,box-shadow .3s;transform-style:preserve-3d;
+  }
+  .c-card:hover{box-shadow:0 20px 40px rgba(30,70,150,.25)}
+  .c-card .ico{font-size:2rem;transform:translateZ(35px);display:inline-block;margin-bottom:6px}
+  .c-card h6{font-weight:700;font-size:.9rem;margin-bottom:10px;min-height:38px;display:flex;align-items:center;justify-content:center;transform:translateZ(20px)}
+  .btn-xs{background:var(--navy);color:#fff;border:0;border-radius:6px;font-size:.7rem;font-weight:600;padding:.3rem .9rem;transition:.25s;transform:translateZ(25px);display:inline-block}
+  .btn-xs:hover{background:var(--blue);color:#fff}
+  .tilt-wrap{perspective:1000px}
+  .ci-green{color:#1f9d6b}.ci-blue{color:#2f6df0}.ci-pink{color:#e0558f}.ci-sky{color:#3b9cf0}
+  .ci-purple{color:#7a52e0}.ci-gold{color:#f2b01e}.ci-navy{color:#27418c}
+
+  /* ---------- AUTH ---------- */
+  .auth-wrap{min-height:calc(100vh - 140px);display:flex;align-items:center;padding:30px 0}
+  .auth-card{
+    background:#fff;border-radius:22px;padding:30px 32px;max-width:420px;margin:auto;
+    box-shadow:0 25px 55px rgba(30,70,150,.22);transition:transform .2s ease-out;
+  }
+  .auth-card .top-ic{font-size:2rem;color:var(--navy);text-align:center;display:block}
+  .auth-card h3{text-align:center;font-weight:800;color:var(--navy);margin:4px 0 22px}
+  .field{position:relative;margin-bottom:14px}
+  .field>i{position:absolute;left:14px;top:21px;transform:translateY(-50%);color:#6b7799}
+  .field input{width:100%;background:#f1f5fe;border:1px solid var(--line);border-radius:9px;padding:12px 14px 12px 42px;font-size:.9rem;outline:0;transition:.25s}
+  .field input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(47,109,240,.15)}
+  .field.bad input{border-color:#e5484d;background:#fff6f6}
+  .field .err{display:none;color:#e5484d;font-size:.72rem;margin:3px 0 0 4px}
+  .field.bad .err{display:block}
+  .btn-block{width:100%;padding:.75rem;border-radius:9px;font-size:.95rem}
+  .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.8rem;margin:16px 0}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .small-link{font-size:.8rem;text-align:center;margin:0}
+  .small-link a{color:var(--blue);font-weight:600}
+  .auth-art{font-size:9rem;line-height:1;color:var(--navy);animation:float 5s ease-in-out infinite;filter:drop-shadow(0 20px 20px rgba(18,48,110,.25))}
+
+  /* ---------- COURSES ---------- */
+  .page-head{text-align:center;padding:40px 0 26px}
+  .page-head h2{font-weight:800;color:var(--navy);margin:0;font-size:2.2rem}
+  .page-head p{margin:4px 0 0;font-weight:500}
+  .course-big{padding:30px 14px 22px;border-radius:12px}
+  .course-big .ico{font-size:3rem}
+  .course-big h6{font-size:1.3rem;min-height:64px}
+  .link-v{font-size:.9rem;font-weight:600;color:var(--navy);transform:translateZ(25px);display:inline-block}
+  .link-v:hover{color:var(--blue)}
+
+  /* ---------- GK ---------- */
+  .band{background:var(--navy);color:#fff;padding:24px 0;position:relative;overflow:hidden}
+  .band::after{content:"";position:absolute;right:-60px;top:-80px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .band h2{font-weight:800;margin:0}.band p{margin:0;opacity:.9}
+  .band .big-ic{font-size:3rem;color:#ffd24a;animation:float 3.5s ease-in-out infinite}
+  .gk-box{background:#fff;box-shadow:0 20px 45px rgba(30,70,150,.2);overflow:hidden;border-radius:0 0 14px 14px}
+  .gk-side{background:#eef3ff;padding:14px;height:100%}
+  .gk-tab{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:#f7f9ff;border-radius:6px;padding:10px 14px;margin-bottom:8px;font-size:.85rem;font-weight:600;color:var(--text);transition:.25s}
+  .gk-tab:hover{background:#dbe6ff;transform:translateX(5px)}
+  .gk-tab.active{background:var(--navy);color:#fff}
+  .gk-tab.active::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
+  .gk-main{padding:22px 26px;position:relative;min-height:340px}
+  .gk-main h4{font-weight:800;color:var(--navy);margin-bottom:16px}
+  .qt{font-weight:600;margin-bottom:10px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;max-width:420px}
+  .opt{display:flex;align-items:center;gap:8px;background:#f1f5fe;border:1.5px solid var(--line);border-radius:6px;padding:5px 14px 5px 6px;font-size:.82rem;cursor:pointer;transition:.25s}
+  .opt b{width:22px;height:22px;border-radius:4px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--navy)}
+  .opt:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .opt.ok{background:#e1f8ec;border-color:#2fb577;color:#136b43}.opt.ok b{background:#2fb577;color:#fff;border-color:#2fb577}
+  .opt.no{background:#ffecec;border-color:#e5484d;color:#a2262b}.opt.no b{background:#e5484d;color:#fff;border-color:#e5484d}
+  .opt.done{pointer-events:none}
+  .flag{position:absolute;right:16px;top:6px;width:150px;height:175px;animation:float 5s ease-in-out infinite}
+
+  /* ---------- QUIZ ---------- */
+  .quiz-band{background:var(--navy);color:#fff;padding:22px 0 90px;position:relative;overflow:hidden;text-align:center}
+  .quiz-band::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-80px;height:140px;background:#dfe9ff;border-radius:50% 50% 0 0}
+  .quiz-band .trophy{font-size:3.2rem;color:#ffcf3a;animation:float 3s ease-in-out infinite}
+  .quiz-card{background:#fff;border-radius:12px;padding:22px 26px;max-width:640px;margin:-64px auto 0;position:relative;z-index:2;box-shadow:0 25px 55px rgba(30,70,150,.25)}
+  .q-top{display:flex;justify-content:space-between;font-weight:600;font-size:.85rem;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+  .q-text{font-weight:600;margin-bottom:12px}
+  .q-opt{display:flex;align-items:center;gap:12px;padding:7px 6px;cursor:pointer;border-radius:8px;transition:.2s;font-size:.9rem}
+  .q-opt:hover{background:#f1f5fe}
+  .q-opt .r{width:17px;height:17px;border-radius:50%;border:1.5px solid #8b97b9;flex:none;transition:.2s}
+  .q-opt.ok{background:#e1f8ec}.q-opt.ok .r{border-color:#2fb577;background:#2fb577;box-shadow:inset 0 0 0 3px #fff}
+  .q-opt.no{background:#ffecec}.q-opt.no .r{border-color:#e5484d;background:#e5484d;box-shadow:inset 0 0 0 3px #fff}
+  .q-opt.locked{pointer-events:none}
+  .q-mark{position:absolute;font-weight:800;color:#2f6df0;animation:float 4s ease-in-out infinite;z-index:1}
+  .quiz-bg{position:relative;padding-bottom:50px}
+  .result-box{text-align:center;padding:10px 0}
+  .result-box .big{font-size:4rem;color:#ffbf1f}
+  .result-box h3{font-weight:800;color:var(--navy)}
+
+  /* ---------- DASHBOARD ---------- */
+  .dash{display:flex;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 20px 50px rgba(30,70,150,.2);margin:0 0 24px}
+  .dash-side{width:230px;background:#eaf1ff;padding:26px 16px;flex:none}
+  .avatar{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#46557a,#2a3556);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;color:#cfd8f3;font-size:2.4rem;box-shadow:0 10px 25px rgba(30,40,80,.4)}
+  .dash-menu button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;text-align:left;padding:11px 14px;border-radius:6px;font-size:.88rem;font-weight:500;color:var(--text);margin-bottom:6px;transition:.25s}
+  .dash-menu button:hover{background:#d7e4ff;transform:translateX(5px)}
+  .dash-menu button.active{background:var(--navy2);color:#fff}
+  .dash-main{flex:1;padding:22px 24px}
+  .stat{background:#fff;border-radius:10px;padding:16px 10px;text-align:center;height:100%;border:1px solid #edf3ff;box-shadow:0 6px 16px rgba(30,70,150,.1);transition:.3s;font-size:.78rem;font-weight:600}
+  .stat:hover{transform:translateY(-8px) rotateX(8deg);box-shadow:0 18px 34px rgba(30,70,150,.25)}
+  .stat i{font-size:1.9rem;display:block;margin-bottom:4px}
+  .stat h3{font-weight:800;margin:4px 0 0;font-size:1.7rem}
+  .cont{border:1px solid var(--line);border-radius:6px;padding:16px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .pyic{font-size:3rem;background:linear-gradient(135deg,#3776ab 50%,#ffd43b 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .prog{height:8px;background:#dce6fb;border-radius:8px;overflow:hidden;margin-top:6px}
+  .prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#5aa4ff);border-radius:8px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .dash-pane{display:none}.dash-pane.active{display:block;animation:pageIn .5s both}
+  .cert{border:2px dashed var(--blue);border-radius:12px;padding:22px;text-align:center;background:#f6f9ff}
+  @media(max-width:767px){.dash{flex-direction:column}.dash-side{width:100%}.flag{display:none}}
+
+  /* ---------- CONTACT ---------- */
+  .contact-art{font-size:9rem;color:#f2b01e;line-height:1;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 15px 18px rgba(18,48,110,.25))}
+  .contact-art .at{color:var(--navy2);font-size:3.2rem;display:block;margin-top:-90px}
+  .info-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-weight:500;color:var(--navy2)}
+  .social a{font-size:1.5rem;color:var(--navy);margin-right:14px;display:inline-block;transition:.3s}
+  .social a:hover{transform:translateY(-6px) rotate(-8deg);color:var(--blue)}
+  .msg-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 18px 40px rgba(30,70,150,.2)}
+  .msg-card h5{font-weight:800;color:var(--navy);margin-bottom:12px}
+  .msg-card .form-control{background:#f1f5fe;border:1px solid var(--line);font-size:.85rem;margin-bottom:10px}
+  .msg-card .form-control:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,109,240,.15);background:#fff}
+
+  /* ---------- ABOUT / RESOURCES ---------- */
+  .feat{background:#fff;border-radius:16px;padding:26px;height:100%;box-shadow:0 8px 22px rgba(30,70,150,.12);transition:.3s}
+  .feat:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(30,70,150,.25)}
+  .feat i{font-size:2.2rem;color:var(--blue)}
+  .feat h5{font-weight:700;margin:10px 0 6px;color:var(--navy)}
+  .feat p{color:var(--muted);margin:0;font-size:.9rem}
+
+  footer{background:var(--navy);color:#fff;padding:14px 0;font-size:.8rem}
+  body.no-footer footer{display:none}
+
+  .toastx{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:50px;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.4s;z-index:2000;font-size:.9rem}
+  .toastx.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR (rebuilt for every screen by JavaScript) -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home"><i class="bi bi-mortarboard-fill"></i> EduLearn</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nv">
+      <ul class="navbar-nav mx-auto" id="navLinks"></ul>
+      <div class="d-flex gap-2 mt-2 mt-lg-0" id="navBtns"></div>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section class="page" id="p-home">
+  <div class="container hero">
+    <div class="row align-items-center">
+      <div class="col-lg-6 order-2 order-lg-1">
+        <h1>Learn Anytime,<br>Anywhere!</h1>
+        <p>Explore new skills with our Online Education Platform.</p>
+        <a href="#courses" class="btn btn-navy btn-lg-navy">Explore Courses <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      <div class="col-lg-6 order-1 order-lg-2 text-center hero-art mb-4 mb-lg-0">
+        <i class="bi bi-lightbulb-fill fl-ic a"></i><i class="bi bi-chat-dots fl-ic b"></i><i class="bi bi-book fl-ic c"></i>
+        <svg viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Student learning on a laptop">
+          <ellipse cx="300" cy="190" rx="190" ry="165" fill="#d3e2ff"/>
+          <path d="M215 150c-30 40-40 120-10 190l180 0c30-70 20-150-10-190-20-60-140-60-160 0z" fill="#2a1b24"/>
+          <path d="M175 380c0-70 40-110 120-110s120 40 120 110z" fill="#1c3a7a"/>
+          <path d="M262 270l33 45 33-45" fill="none" stroke="#12306e" stroke-width="6"/>
+          <rect x="285" y="300" width="20" height="36" rx="8" fill="#12306e"/>
+          <rect x="278" y="236" width="34" height="40" rx="14" fill="#f6cfb4"/>
+          <ellipse cx="295" cy="190" rx="62" ry="68" fill="#fbdcc4"/>
+          <path d="M232 185c10-60 50-80 90-64 28 12 40 38 40 64-12-30-40-46-70-46-24 0-46 18-60 46z" fill="#2a1b24"/>
+          <ellipse cx="272" cy="198" rx="7" ry="9" fill="#2a1b24"/><ellipse cx="318" cy="198" rx="7" ry="9" fill="#2a1b24"/>
+          <circle cx="274" cy="195" r="2.5" fill="#fff"/><circle cx="320" cy="195" r="2.5" fill="#fff"/>
+          <ellipse cx="262" cy="218" rx="9" ry="5" fill="#f7a9a0" opacity=".7"/><ellipse cx="328" cy="218" rx="9" ry="5" fill="#f7a9a0" opacity=".7"/>
+          <path d="M283 222q12 12 24 0" fill="none" stroke="#b24a4a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M228 190c-6-70 30-100 68-100s74 30 68 100" fill="none" stroke="#f2f5ff" stroke-width="9" stroke-linecap="round"/>
+          <rect x="216" y="180" width="26" height="50" rx="13" fill="#f2f5ff"/><rect x="348" y="180" width="26" height="50" rx="13" fill="#f2f5ff"/>
+          <path d="M70 372l30-130h200l30 130z" fill="#7c8fb5"/><path d="M82 366l26-116h184l26 116z" fill="#95a7ca"/>
+          <rect x="40" y="368" width="320" height="12" rx="6" fill="#4a5a82"/><circle cx="200" cy="300" r="7" fill="#dbe5fa" opacity=".8"/>
+          <ellipse cx="260" cy="345" rx="24" ry="14" fill="#fbdcc4"/><ellipse cx="335" cy="345" rx="24" ry="14" fill="#fbdcc4"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="popular">
+    <div class="container">
+      <div class="sec-title">Our Popular Courses</div>
+      <div class="row g-3 tilt-wrap row-cols-2 row-cols-md-3 row-cols-lg-5" id="homeCourses"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="p-about">
+  <div class="container pb-5">
+    <div class="page-head"><h2>About EduLearn</h2><p>Quality education for every learner, everywhere</p></div>
+    <div class="row g-4 tilt-wrap">
+      <div class="col-md-4"><div class="feat"><i class="bi bi-bullseye"></i><h5>Our Mission</h5><p>Make learning accessible, affordable and engaging through technology.</p></div></div>
+      <div class="col-md-4"><div class="feat"><i class="bi bi-eye"></i><h5>Our Vision</h5><p>Build a community where every student can learn new skills at their own pace.</p></div></div>
+      <div class="col-md-4"><div class="feat"><i class="bi bi-heart"></i><h5>Our Values</h5><p>Curiosity, integrity, inclusion and continuous improvement in all we do.</p></div></div>
+      <div class="col-md-4"><div class="feat"><i class="bi bi-camera-video"></i><h5>Video Lessons</h5><p>Clear lessons from experienced teachers that you can watch anytime.</p></div></div>
+      <div class="col-md-4"><div class="feat"><i class="bi bi-patch-question"></i><h5>Practice Quizzes</h5><p>Test your knowledge and get instant feedback on every attempt.</p></div></div>
+      <div class="col-md-4"><div class="feat"><i class="bi bi-award"></i><h5>Certificates</h5><p>Earn certificates when you complete a course and share your success.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="page" id="p-courses">
+  <div class="container pb-5">
+    <div class="page-head"><h2>Our Courses</h2><p>Learn, Practice and Grow</p></div>
+    <div class="row g-4 tilt-wrap justify-content-center" id="allCourses"></div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="page" id="p-resources">
+  <div class="container pb-5">
+    <div class="page-head"><h2>Learning Resources</h2><p>Notes, e-books and practice material</p></div>
+    <div class="row g-4 tilt-wrap">
+      <div class="col-md-6 col-lg-3"><div class="feat text-center"><i class="bi bi-journal-text"></i><h5>Study Notes</h5><p>Chapter-wise notes for every course.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat text-center"><i class="bi bi-book-half"></i><h5>E-Books</h5><p>Free reading material and guides.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat text-center"><i class="bi bi-file-earmark-text"></i><h5>Question Papers</h5><p>Previous papers to practise with.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat text-center"><i class="bi bi-play-btn"></i><h5>Video Library</h5><p>Short videos on key topics.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GENERAL KNOWLEDGE -->
+<section class="page" id="p-gk">
+  <div class="band">
+    <div class="container d-flex align-items-center justify-content-center gap-3">
+      <i class="bi bi-lightbulb-fill big-ic"></i>
+      <div><h2>General Knowledge</h2><p>Expand Your Knowledge Every Day!</p></div>
+    </div>
+  </div>
+  <div class="container pb-5">
+    <div class="gk-box row g-0">
+      <div class="col-md-3"><div class="gk-side" id="gkTabs"></div></div>
+      <div class="col-md-9"><div class="gk-main">
+        <svg class="flag" viewBox="0 0 150 175" aria-hidden="true">
+          <defs><clipPath id="indiaClip"><path d="M62 6l22 7 10 14 22-4 16 18-6 20 14 10-8 20-24 6-8 26-14 32-12 22-12-22-20-40-26-26 6-24 20-10-4-28z"/></clipPath></defs>
+          <g clip-path="url(#indiaClip)">
+            <rect width="150" height="64" fill="#ff9933"/><rect y="64" width="150" height="50" fill="#fff"/><rect y="114" width="150" height="62" fill="#138808"/>
+            <circle cx="72" cy="90" r="13" fill="none" stroke="#000080" stroke-width="2.5"/>
+            <g stroke="#000080" stroke-width="1.2"><line x1="72" y1="77" x2="72" y2="103"/><line x1="59" y1="90" x2="85" y2="90"/><line x1="63" y1="81" x2="81" y2="99"/><line x1="81" y1="81" x2="63" y2="99"/></g>
+          </g>
+        </svg>
+        <h4 id="gkTitle">Indian GK</h4>
+        <div id="gkQs"></div>
+        <div class="text-center" style="max-width:420px"><button class="btn btn-navy btn-sm px-4" id="gkNext">Next Question <i class="bi bi-arrow-right ms-1"></i></button></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="page" id="p-quiz">
+  <div class="quiz-band">
+    <div class="container">
+      <i class="bi bi-trophy-fill trophy"></i>
+      <h2 class="fw-bold m-0">Online Quiz</h2><p class="m-0 opacity-75">Test Your Knowledge!</p>
+    </div>
+  </div>
+  <div class="quiz-bg">
+    <div class="q-mark" style="right:6%;top:-10px;font-size:5rem">?</div>
+    <div class="q-mark" style="left:10%;top:120px;font-size:4rem;animation-delay:-2s">?</div>
+    <div class="q-mark" style="right:8%;top:150px;font-size:4rem;animation-delay:-1s">?</div>
+    <div class="container"><div class="quiz-card" id="quizCard"></div></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="page" id="p-dashboard">
+  <div class="container">
+    <div class="dash">
+      <aside class="dash-side">
+        <div class="text-center mb-4">
+          <div class="avatar"><i class="bi bi-person-fill"></i></div>
+          <div class="fw-semibold small">Hello, <span class="uname">Loretta</span>!</div>
+        </div>
+        <div class="dash-menu">
+          <button class="active" data-pane="d1"><i class="bi bi-house-door-fill"></i> Dashboard</button>
+          <button data-pane="d2"><i class="bi bi-book"></i> My Courses</button>
+          <button data-pane="d3"><i class="bi bi-patch-check"></i> Certificates</button>
+          <button data-pane="d4"><i class="bi bi-gear-fill"></i> Settings</button>
+        </div>
+      </aside>
+      <div class="dash-main">
+        <div class="dash-pane active" id="d1">
+          <h5 class="fw-bold mb-3">My Dashboard</h5>
+          <div class="row g-3 mb-3" style="perspective:900px">
+            <div class="col-6 col-md-3"><div class="stat"><i class="bi bi-book-fill ci-blue"></i>Enrolled Courses<h3 class="cnt" data-t="3">0</h3></div></div>
+            <div class="col-6 col-md-3"><div class="stat"><i class="bi bi-trophy-fill ci-gold"></i>Completed Courses<h3 class="cnt" data-t="1">0</h3></div></div>
+            <div class="col-6 col-md-3"><div class="stat"><i class="bi bi-bar-chart-fill ci-sky"></i>Progress<h3><span class="cnt" data-t="75">0</span>%</h3></div></div>
+            <div class="col-6 col-md-3"><div class="stat"><i class="bi bi-star-fill ci-gold"></i>Certificates<h3 class="cnt" data-t="1">0</h3></div></div>
+          </div>
+          <h6 class="fw-bold">Continue Learning</h6>
+          <div class="cont">
+            <i class="bi bi-code-square pyic"></i>
+            <div class="flex-grow-1" style="min-width:180px">
+              <div class="fw-semibold">Python Programming</div><small>60% Complete</small>
+              <div class="prog"><span data-w="60"></span></div>
+            </div>
+            <a href="#courses" class="btn btn-navy btn-sm">Continue <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="dash-pane" id="d2">
+          <h5 class="fw-bold mb-3">My Courses</h5>
+          <div class="cont mb-3"><i class="bi bi-code-square pyic"></i><div class="flex-grow-1"><div class="fw-semibold">Python Programming</div><small>60% Complete</small><div class="prog"><span data-w="60"></span></div></div></div>
+          <div class="cont mb-3"><i class="bi bi-window-stack ci-purple fs-1"></i><div class="flex-grow-1"><div class="fw-semibold">Communication Skills</div><small>35% Complete</small><div class="prog"><span data-w="35"></span></div></div></div>
+          <div class="cont"><i class="bi bi-globe-asia-australia ci-green fs-1"></i><div class="flex-grow-1"><div class="fw-semibold">General Knowledge</div><small>100% Complete</small><div class="prog"><span data-w="100"></span></div></div></div>
+        </div>
+        <div class="dash-pane" id="d3">
+          <h5 class="fw-bold mb-3">Certificates</h5>
+          <div class="cert"><i class="bi bi-award-fill ci-gold" style="font-size:3rem"></i><h5 class="fw-bold mt-2">Certificate of Completion</h5><p class="mb-0">General Knowledge &mdash; awarded to <b class="uname">Loretta</b></p></div>
+        </div>
+        <div class="dash-pane" id="d4">
+          <h5 class="fw-bold mb-3">Settings / Profile</h5>
+          <div class="field"><i class="bi bi-person"></i><input type="text" id="setName" placeholder="Display name"></div>
+          <button class="btn btn-navy" id="saveName">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section class="page" id="p-login">
+  <div class="container auth-wrap">
+    <div class="row align-items-center w-100">
+      <div class="col-lg-5 text-center d-none d-lg-block"><div class="auth-art"><i class="bi bi-mortarboard-fill"></i></div></div>
+      <div class="col-lg-7">
+        <div class="auth-card">
+          <i class="bi bi-person-fill top-ic"></i>
+          <h3>Student Login</h3>
+          <form id="loginForm" novalidate>
+            <div class="field"><i class="bi bi-envelope-fill"></i><input type="email" id="lEmail" placeholder="Enter Email"><div class="err">Enter a valid email.</div></div>
+            <div class="field"><i class="bi bi-lock-fill"></i><input type="password" id="lPass" placeholder="Enter Password"><div class="err">Enter your password.</div></div>
+            <button class="btn btn-navy btn-block mt-3" type="submit">Login</button>
+          </form>
+          <div class="or">OR</div>
+          <p class="small-link">Don't have an account? <a href="#register">Register Here</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="page" id="p-register">
+  <div class="container auth-wrap">
+    <div class="row align-items-center w-100">
+      <div class="col-lg-5 text-center d-none d-lg-block"><div class="auth-art"><i class="bi bi-clipboard2-check-fill"></i></div></div>
+      <div class="col-lg-7">
+        <div class="auth-card">
+          <i class="bi bi-person-plus-fill top-ic"></i>
+          <h3>Student Registration</h3>
+          <form id="regForm" novalidate>
+            <div class="field"><i class="bi bi-person-fill"></i><input type="text" id="rName" placeholder="Full Name"><div class="err">Enter your full name.</div></div>
+            <div class="field"><i class="bi bi-envelope-fill"></i><input type="email" id="rEmail" placeholder="Email Address"><div class="err">Enter a valid email.</div></div>
+            <div class="field"><i class="bi bi-telephone-fill"></i><input type="tel" id="rPhone" placeholder="Phone Number" maxlength="10"><div class="err">Enter a 10-digit phone number.</div></div>
+            <div class="field"><i class="bi bi-lock-fill"></i><input type="password" id="rPass" placeholder="Create Password"><div class="err">Minimum 6 characters.</div></div>
+            <button class="btn btn-navy btn-block mt-3" type="submit">Register</button>
+          </form>
+          <p class="small-link mt-3">Already have an account? <a href="#login">Login Here</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="p-contact">
+  <div class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-3 text-center d-none d-lg-block">
+        <div class="contact-art"><i class="bi bi-envelope-open-fill"></i><span class="at">@</span></div>
+      </div>
+      <div class="col-lg-5">
+        <h2 class="fw-bold" style="color:var(--navy)">Contact Us</h2>
+        <p class="mb-4">Have any questions? Feel free to reach out!</p>
+        <div class="info-row"><i class="bi bi-envelope-fill"></i> support@edulearn.com</div>
+        <div class="info-row"><i class="bi bi-telephone-fill"></i> +91 98765 43210</div>
+        <div class="info-row"><i class="bi bi-geo-alt-fill"></i> Bengaluru, India</div>
+        <div class="social mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a><a href="#"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="msg-card">
+          <h5>Send a Message</h5>
+          <form id="msgForm">
+            <input class="form-control" placeholder="Your Name" required>
+            <input class="form-control" type="email" placeholder="Your Email" required>
+            <textarea class="form-control" rows="3" placeholder="Your Message" required></textarea>
+            <button class="btn btn-navy w-100" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container d-flex justify-content-between flex-wrap gap-2">
+    <span>&copy; 2026 EduLearn. All Rights Reserved.</span>
+    <span>Learn &bull; Grow &bull; Achieve</span>
+  </div>
+</footer>
+
+<div class="toastx" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ================= DATA ================= */
+const homeCourses=[
+  {n:'General Knowledge',i:'bi-globe-americas',c:'ci-green',go:'gk'},
+  {n:'Programming',i:'bi-code-square',c:'ci-blue',go:'courses'},
+  {n:'AI & ML',i:'bi-cpu-fill',c:'ci-pink',go:'courses'},
+  {n:'Cloud Computing',i:'bi-cloud-fill',c:'ci-sky',go:'courses'},
+  {n:'Web Development',i:'bi-display',c:'ci-navy',go:'courses'}
+];
+const mainCourses=[
+  {n:'General Knowledge',i:'bi-globe-americas',c:'ci-green',go:'gk'},
+  {n:'Communication Skills',i:'bi-chat-dots-fill',c:'ci-sky',go:'courses'},
+  {n:'Quiz Practice',i:'bi-trophy-fill',c:'ci-gold',go:'quiz'}
+];
+const gk={
+  'Indian GK':[
+    {q:'Capital of India?',o:['New Delhi','Mumbai','Kolkata','Chennai'],a:0},
+    {q:'National animal of India?',o:['Tiger','Lion','Elephant','Peacock'],a:0},
+    {q:'Who wrote the national anthem of India?',o:['Bankim Chandra','Rabindranath Tagore','Sarojini Naidu','Subhash Bose'],a:1},
+    {q:'Which is the largest state of India by area?',o:['Maharashtra','Rajasthan','Madhya Pradesh','Karnataka'],a:1}
+  ],
+  'World GK':[
+    {q:'Which is the largest continent?',o:['Africa','Europe','Asia','Australia'],a:2},
+    {q:'Which is the longest river in the world?',o:['Nile','Amazon','Ganga','Yangtze'],a:0},
+    {q:'Capital of Japan?',o:['Seoul','Tokyo','Beijing','Bangkok'],a:1},
+    {q:'Which is the smallest country in the world?',o:['Monaco','Malta','Vatican City','Nauru'],a:2}
+  ],
+  'Science':[
+    {q:'What is the chemical formula of water?',o:['CO2','H2O','O2','NaCl'],a:1},
+    {q:'Which planet is known as the Red Planet?',o:['Venus','Jupiter','Mars','Saturn'],a:2},
+    {q:'Which gas do plants absorb from the air?',o:['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],a:2},
+    {q:'What is the SI unit of force?',o:['Joule','Newton','Watt','Pascal'],a:1}
+  ],
+  'Sports':[
+    {q:'How many players are there in a cricket team?',o:['9','10','11','12'],a:2},
+    {q:'Where were the 2024 Summer Olympics held?',o:['Tokyo','Paris','London','Rio'],a:1},
+    {q:'In which sport is the term "love" used?',o:['Tennis','Hockey','Football','Golf'],a:0},
+    {q:'Traditional national sport of India?',o:['Cricket','Kabaddi','Hockey','Football'],a:2}
+  ],
+  'Current Affairs':[
+    {q:'Which organisation publishes the Global Education Monitoring Report?',o:['UNESCO','WHO','IMF','NASA'],a:0},
+    {q:'What does AI stand for?',o:['Automated Input','Artificial Intelligence','Applied Internet','Advanced Index'],a:1},
+    {q:'UPI is mainly used for?',o:['Travel booking','Digital payments','Video calls','Online exams'],a:1},
+    {q:'Which agency leads India\'s space programme?',o:['DRDO','ISRO','BARC','NITI Aayog'],a:1}
+  ]
+};
+const quiz=[
+  {q:'Which language is mostly used for web development?',o:['Python','JavaScript','Java','C++'],a:1},
+  {q:'What does HTML stand for?',o:['Hyper Text Markup Language','High Text Machine Language','Hyper Tool Multi Language','Home Text Markup Level'],a:0},
+  {q:'Which of these is a cloud computing service?',o:['AWS','MySQL','Git','Photoshop'],a:0},
+  {q:'Which symbol is used for comments in Python?',o:['//','#','<!-- -->','**'],a:1},
+  {q:'What is 15 x 4?',o:['45','50','60','75'],a:2}
+];
+
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)}
+const store={
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const setBad=(input,bad)=>{input.closest('.field').classList.toggle('bad',bad);return !bad};
+
+/* ================= NAVBAR PER SCREEN ================= */
+const L={
+  home:['Home','About Us','Courses','Resources','Quiz','Dashboard'],
+  courses:['Home','About','Courses','Resources','Quiz'],
+  gk:['Home','Courses','GK','Quiz'],
+  quiz:['Home','Courses','Quiz'],
+  contact:['Home','About','Courses','Contact'],
+  auth:['Home','Courses','About'],
+  dashboard:[]
+};
+const target={'Home':'home','About Us':'about','About':'about','Courses':'courses','Resources':'resources','Quiz':'quiz','Dashboard':'dashboard','GK':'gk','Contact':'contact'};
+function buildNav(h){
+  let key=h;
+  if(h==='about'||h==='resources')key='home';
+  if(h==='login'||h==='register')key='auth';
+  const links=L[key]||L.home;
+  $('#navLinks').innerHTML=links.map(t=>{
+    const to=target[t];
+    return `<li class="nav-item"><a class="nav-link ${to===h?'active':''}" href="#${to}">${t}</a></li>`;
+  }).join('');
+  let btns='';
+  if(key==='auth')btns=`<a href="#home" class="btn btn-ghost">Back to Home</a>`;
+  else if(key==='dashboard')btns=`<button class="btn btn-ghost on" data-act="dash">Dashboard</button><button class="btn btn-ghost" data-act="profile">Profile</button><button class="btn btn-ghost" data-act="logout">Logout</button>`;
+  else btns=`<a href="#login" class="btn btn-ghost">Login</a><a href="#register" class="btn btn-navy">Register</a>`;
+  $('#navBtns').innerHTML=btns;
+  $('#navLinks').parentElement.classList.toggle('justify-content-end',key==='dashboard');
+}
+$('#navBtns').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  if(b.dataset.act==='dash')switchPane('d1');
+  if(b.dataset.act==='profile')switchPane('d4');
+  if(b.dataset.act==='logout'){store.del('edulearn_session');toast('Logged out successfully.');location.hash='#login'}
+  $$('#navBtns [data-act]').forEach(x=>x.classList.toggle('on',x===b&&b.dataset.act!=='logout'));
+});
+
+/* ================= ROUTER ================= */
+const pages=['home','about','courses','resources','quiz','gk','dashboard','login','register','contact'];
+function route(){
+  let h=(location.hash||'#home').slice(1);
+  if(!pages.includes(h))h='home';
+  $$('.page').forEach(p=>p.classList.remove('active'));
+  $('#p-'+h).classList.add('active');
+  document.body.classList.toggle('no-footer',h==='dashboard');
+  buildNav(h);
+  window.scrollTo({top:0});
+  const nv=$('#nv');if(nv.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(nv).hide();
+  if(h==='dashboard')initDashboard();
+  if(h==='quiz')startQuiz();
+  if(h==='gk')renderGK();
+}
+addEventListener('hashchange',route);
+
+/* ================= COURSE CARDS ================= */
+function cardHTML(c,big){
+  return `<div class="${big?'col-sm-6 col-lg-3':'col'}"><div class="c-card ${big?'course-big':''}">
+    <i class="bi ${c.i} ico ${c.c}"></i><h6>${c.n}</h6>
+    ${big?`<a class="link-v" href="#${c.go}">View Course <i class="bi bi-arrow-right"></i></a>`
+         :`<a class="btn-xs" href="#${c.go}">Explore <i class="bi bi-arrow-right"></i></a>`}
+  </div></div>`;
+}
+$('#homeCourses').innerHTML=homeCourses.map(c=>cardHTML(c,false)).join('');
+$('#allCourses').innerHTML=mainCourses.map(c=>cardHTML(c,true).replace('col-sm-6 col-lg-3','col-sm-6 col-lg-3')).join('');
+
+function enableTilt(sel,amt){
+  if(!matchMedia('(hover:hover)').matches)return;
+  $$(sel).forEach(el=>{
+    el.addEventListener('mousemove',e=>{
+      const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`rotateY(${x*amt}deg) rotateX(${-y*amt}deg) scale(1.03)`;
+    });
+    el.addEventListener('mouseleave',()=>el.style.transform='');
+  });
+}
+enableTilt('.c-card',18);enableTilt('.auth-card',8);
+
+/* ================= GK ================= */
+let gkCat='Indian GK',gkPage=0;
+function renderGK(){
+  $('#gkTabs').innerHTML=Object.keys(gk).map(k=>`<button class="gk-tab ${k===gkCat?'active':''}" data-k="${k}">${k}</button>`).join('');
+  $$('.gk-tab').forEach(b=>b.onclick=()=>{gkCat=b.dataset.k;gkPage=0;renderGK()});
+  $('#gkTitle').textContent=gkCat;
+  const qs=gk[gkCat].slice(gkPage*2,gkPage*2+2);
+  $('#gkQs').innerHTML=qs.map((q,qi)=>`
+    <div class="qt">${gkPage*2+qi+1}. ${q.q}</div>
+    <div class="opts" data-a="${q.a}">${q.o.map((o,i)=>`<div class="opt" data-i="${i}"><b>${'ABCD'[i]}</b>${o}</div>`).join('')}</div>`).join('');
+  $$('#gkQs .opts').forEach(g=>{
+    const ans=+g.dataset.a;
+    g.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+      g.querySelectorAll('.opt').forEach(x=>x.classList.add('done'));
+      g.children[ans].classList.add('ok');
+      if(+o.dataset.i!==ans)o.classList.add('no');
+    });
+  });
+}
+$('#gkNext').onclick=()=>{gkPage=(gkPage+1)%Math.ceil(gk[gkCat].length/2);renderGK()};
+
+/* ================= QUIZ ================= */
+let qi=0,score=0,picked=false;
+function startQuiz(){qi=0;score=0;picked=false;renderQuiz()}
+function renderQuiz(){
+  const card=$('#quizCard');
+  if(qi>=quiz.length){
+    const pct=Math.round(score/quiz.length*100);
+    card.innerHTML=`<div class="result-box"><i class="bi bi-trophy-fill big"></i><h3>${score} / ${quiz.length}</h3>
+      <p class="mb-3">${pct>=80?'Excellent work!':pct>=50?'Good job, keep practising!':'Keep learning, you can do it!'}</p>
+      <button class="btn btn-navy" id="again"><i class="bi bi-arrow-repeat"></i> Try Again</button></div>`;
+    $('#again').onclick=startQuiz;return;
+  }
+  const q=quiz[qi];picked=false;
+  card.innerHTML=`
+    <div class="q-top"><span>Question ${qi+1} of ${quiz.length}</span><span>Score: ${score}</span></div>
+    <div class="q-text">${q.q}</div>
+    ${q.o.map((o,i)=>`<div class="q-opt" data-i="${i}"><span class="r"></span>${o}</div>`).join('')}
+    <div class="text-center mt-3"><button class="btn btn-navy btn-sm px-4" id="qNext" disabled>${qi===quiz.length-1?'Finish':'Next'} <i class="bi bi-arrow-right"></i></button></div>`;
+  $$('#quizCard .q-opt').forEach(o=>o.onclick=()=>{
+    if(picked)return;picked=true;
+    $$('#quizCard .q-opt').forEach(x=>x.classList.add('locked'));
+    $$('#quizCard .q-opt')[q.a].classList.add('ok');
+    if(+o.dataset.i===q.a)score++;else o.classList.add('no');
+    $('#quizCard .q-top span:last-child').textContent='Score: '+score;
+    $('#qNext').disabled=false;
+  });
+  $('#qNext').onclick=()=>{qi++;renderQuiz()};
+}
+
+/* ================= AUTH ================= */
+$('#regForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#rName'),em=$('#rEmail'),ph=$('#rPhone'),pw=$('#rPass');
+  const ok=[setBad(n,n.value.trim().length<3),setBad(em,!emailOk(em.value)),setBad(ph,!/^\d{10}$/.test(ph.value)),setBad(pw,pw.value.length<6)].every(Boolean);
+  if(!ok)return;
+  store.set('edulearn_user',{name:n.value.trim(),email:em.value.trim().toLowerCase(),phone:ph.value,pass:pw.value});
+  e.target.reset();toast('Registration successful! Please login.');location.hash='#login';
+});
+$('#loginForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const em=$('#lEmail'),pw=$('#lPass');
+  if(![setBad(em,!emailOk(em.value)),setBad(pw,!pw.value)].every(Boolean))return;
+  const u=store.get('edulearn_user');
+  if(u&&(u.email!==em.value.trim().toLowerCase()||u.pass!==pw.value)){toast('Incorrect email or password.');return}
+  const name=u?u.name:em.value.split('@')[0];
+  store.set('edulearn_session',{name});
+  e.target.reset();toast('Welcome back, '+name+'!');location.hash='#dashboard';
+});
+$$('.field input').forEach(i=>i.addEventListener('input',()=>i.closest('.field').classList.remove('bad')));
+
+/* ================= DASHBOARD ================= */
+function initDashboard(){
+  const s=store.get('edulearn_session');
+  const name=s?s.name:'Loretta';
+  $$('.uname').forEach(e=>e.textContent=name);
+  $('#setName').value=name;
+  switchPane('d1');
+}
+function switchPane(id){
+  $$('.dash-pane').forEach(p=>p.classList.toggle('active',p.id===id));
+  $$('.dash-menu button').forEach(b=>b.classList.toggle('active',b.dataset.pane===id));
+  $$('#'+id+' .cnt').forEach(c=>{
+    const t=+c.dataset.t;let n=0;const step=Math.max(1,Math.ceil(t/30));
+    const iv=setInterval(()=>{n+=step;if(n>=t){n=t;clearInterval(iv)}c.textContent=n},30);
+  });
+  $$('#'+id+' .prog span').forEach(b=>{b.style.width='0';setTimeout(()=>b.style.width=b.dataset.w+'%',120)});
+}
+$$('.dash-menu button').forEach(b=>b.onclick=()=>switchPane(b.dataset.pane));
+$('#saveName').onclick=()=>{
+  const v=$('#setName').value.trim();if(!v){toast('Please enter a name.');return}
+  store.set('edulearn_session',{name:v});$$('.uname').forEach(e=>e.textContent=v);toast('Settings saved.');
+};
+
+/* ================= CONTACT ================= */
+$('#msgForm').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('Thank you! Your message has been sent.')});
+
+/* ================= INIT ================= */
+route();
+</script>
+</body>
+</html>
